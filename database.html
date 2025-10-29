@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Databases and Webservers - ASLab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.0rem;
+            color: #2c5364;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .database-section {
+            margin-bottom: 5rem;
+        }
+
+        .database-section h2 {
+            font-size: 1.8rem;
+            color: #2c5364;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+        }
+
+        .db-grid {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: #667eea #f0f0f0;
+        }
+
+        .db-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .db-grid::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .db-grid::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .db-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 5px solid #667eea;
+            min-width: 450px;
+            max-width: 450px;
+            flex-shrink: 0;
+        }
+
+        .db-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .db-card-header {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .db-card-header h3 {
+            color: #2c5364;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .db-card-header h3 a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .db-card-header h3 a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .db-card-image {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .db-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .db-card-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .db-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .nav-links li a {
+                color: #222;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .dropdown-content a {
+                color: #222;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ASLab</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a>RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a>MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Databases and Webservers</h1>
+        <p>Comprehensive databases created by the lab for computational biology research</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Natural Product Spaces -->
+        <div class="database-section fade-in-up">
+            <h2>Compilation, Curation, and Exploration of Natural Product Spaces for Drug Discovery Inspired by Traditional Knowledge</h2>
+            <div class="db-grid">
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/imppat/" target="_blank">IMPPAT — Indian Medicinal Plants, Phytochemistry And Therapeutics</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/imppat/" target="_blank">
+                            <img src="dbimg/dbimg1.png" alt="IMPPAT Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/mefsat/" target="_blank">MeFSAT — Medicinal Fungi Secondary metabolites And Therapeutics</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/mefsat/" target="_blank">
+                            <img src="dbimg/dbimg2.png" alt="MeFSAT Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/ecentidb/" target="_blank">eCentiDB — DataBase of Essential oil Chemical profiles of Medicinal plants of India</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/ecentidb/" target="_blank">
+                            <img src="dbimg/dbimg3.png" alt="eCentiDB Database">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exposome and Health -->
+        <div class="database-section fade-in-up">
+            <h2>Linking Exposome and One Health by Leveraging Computational Data Science</h2>
+            <div class="db-grid">
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/deduct/" target="_blank">DEDuCT — Database of Endocrine Disrupting Chemicals and their Toxicity profiles</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/deduct/" target="_blank">
+                            <img src="dbimg/dbimg4.png" alt="DEDuCT Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/exahid/" target="_blank">ExAhiId — Exposome of Human Milk across India</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/exahid/" target="_blank">
+                            <img src="dbimg/dbimg5.png" alt="ExAhiId Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/fccp/" target="_blank">FCCP — A repository of Fragrance Chemicals in Children's Products</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/fccp/" target="_blank">
+                            <img src="dbimg/dbimg6.png" alt="FCCP Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/texas/" target="_blank">TExAs — Human Tissue-specific Exposome Atlas</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/texas/" target="_blank">
+                            <img src="dbimg/dbimg7.png" alt="TExAs Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/neurotoxkb/" target="_blank">NEUROTOXKB — Neurotoxicants Knowledgebase</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/neurotoxkb/" target="_blank">
+                            <img src="dbimg/dbimg8.png" alt="NEUROTOXKB Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/vicekb/" target="_blank">VICEkb — Village-linked Chemical Exposure Knowledgebase</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/vicekb/" target="_blank">
+                            <img src="dbimg/dbimg9.png" alt="VICEkb Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/uvrek/" target="_blank">UVREK — UltraViolet Radiation Exposure Knowledgebase</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/uvrek/" target="_blank">
+                            <img src="dbimg/dbimg10.png" alt="UVREK Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/stressor-aop/" target="_blank">Stressor-AOP Network for Plastic Additives</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/stressor-aop/" target="_blank">
+                            <img src="dbimg/dbimg11.png" alt="Stressor-AOP Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/hmtsn/" target="_blank">Heavy Metal-specific Toxicity Networks</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/hmtsn/" target="_blank">
+                            <img src="dbimg/dbimg12.png" alt="HMTSN Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/tictok/" target="_blank">TICTOk — Tattoo Ink Chemicals and associated Toxicities knowledgebase</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/tictok/" target="_blank">
+                            <img src="dbimg/dbimg13.png" alt="TICTOk Database">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Microbial Metabolism -->
+        <div class="database-section fade-in-up">
+            <h2>Computational Modelling of Metabolism and Protein Secretion Systems in Microbes</h2>
+            <div class="db-grid">
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/aspertome/" target="_blank">Aspertome</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/aspertome/" target="_blank">
+                            <img src="dbimg/dbimg14.png" alt="Aspertome Database">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/t9ghed/" target="_blank">T9GheD — Type 9secretion system and Gliding motility Prediction</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/t9ghed/" target="_blank">
+                            <img src="dbimg/dbimg15.png" alt="T9GheD Database">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Resources -->
+        <div class="database-section fade-in-up">
+            <h2>Other Resources</h2>
+            <div class="db-grid">
+                <div class="db-card">
+                    <div class="db-card-header">
+                        <h3><a href="https://cb.imsc.res.in/epek/" target="_blank">EPEK — Ectopic Pregnancy Expression Knowledgebase</a></h3>
+                    </div>
+                    <div class="db-card-image">
+                        <a href="https://cb.imsc.res.in/epek/" target="_blank">
+                            <img src="dbimg/dbimg16.png" alt="EPEK Database">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India <br> </p>
+            Email: areejit@imsc.res.in
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

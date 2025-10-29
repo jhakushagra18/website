@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASLab - Collaborators</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            z-index: 1001;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Section */
+        .collab-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .project-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .project-title {
+            color: #2c5364;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .collaborator-list {
+            list-style: none;
+        }
+
+        .collaborator-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .collaborator-list li:last-child {
+            border-bottom: none;
+        }
+
+        .collaborator-list li::before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .collaborator-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .institution {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .location {
+            color: #999;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* Other Collaborators Section */
+        .other-collaborators {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .other-collaborators .collaborator-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .other-collaborators li {
+            background: white;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .other-collaborators li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .other-collaborators .collaborator-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ASLab</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a>RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                                            </li>
+                                            <li><a href="collaborators.html">COLLABORATORS</a></li>
+                                            <li><a href="contact.html">CONTACT</a></li>
+                                            <li class="nav-item-dropdown">
+                                                <a>MORE ▾</a>
+                                                <div class="dropdown-content">
+                                                    <a href="organization.html">Organization</a>
+                                                    <a href="funding.html">Funding</a>
+                                                    <a href="opportunity.html">Opportunity</a>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            
+                                
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Collaborators</h1>
+        <p>Our research network and partnerships</p>
+    </section>
+
+    <!-- Content -->
+    <div class="content-container">
+        <p class="subtitle"></p>
+
+        <!-- Present and Past Collaborators -->
+        <div class="collab-section fade-in-up">
+            <div class="section-header">Present and Past Collaborators</div>
+            
+            <!-- Project 1 -->
+            <div class="project-section">
+                <h3 class="project-title">Linking Exposome and One Health by Leveraging Computational Data Science</h3>
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Gopala Krishna Darbha</span> 
+                        <span class="institution">(Indian Institute of Science Education and Research)</span> 
+                        <span class="location">Kolkata, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Ghanashyamchandra</span> 
+                        <span class="institution">(Manipal Historical Centre for Coastal Research)</span> 
+                        <span class="location">Chennai, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Krishna Venkataramani Bharathi</span> 
+                        <span class="institution">(Medical Centre for Coastal Research)</span> 
+                        <span class="location">Chennai, India</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-section">
+                <h3 class="project-title">Compilation, Curation, and Exploration of Natural Product Spaces for Drug Discovery Inspired by Traditional Knowledge</h3>
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Srinivas Srinivasan</span> 
+                        <span class="institution">(IIT Madras)</span> 
+                        <span class="location">Chennai, India</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-section">
+                <h3 class="project-title">Development of Geometry- and Topology-based methods for Network & Data Science</h3>
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Arekon Chakraborti</span> 
+                        <span class="institution">(Jawaharlal Nehru University)</span> 
+                        <span class="location">New Delhi, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Jürgen Jost</span> 
+                        <span class="institution">(Max Planck Institute for Mathematics in the Sciences)</span> 
+                        <span class="location">Leipzig, Germany</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Matteo Smerlak</span> 
+                        <span class="institution">(The Institute of Mathematical Sciences)</span> 
+                        <span class="location">Chennai, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Emil Saucan</span> 
+                        <span class="institution">(ORT Braude College of Engineering)</span> 
+                        <span class="location">Israel</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-section">
+                <h3 class="project-title">Elucidating Design Principles for Realistic Reconstruction of Boolean Models in Gene Regulatory Networks</h3>
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Sanjay Jain</span> 
+                        <span class="institution">(Department of Physics and Astrophysics, University of Delhi)</span> 
+                        <span class="location">Delhi, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Martin Rosvall</span> 
+                        <span class="institution">(UMIT@ and UMIT OU, Univ. Paris-Sud 11)</span> 
+                        <span class="location">Orsay, France</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Françoise Monéger</span> 
+                        <span class="institution">(Ecole Normale Supérieure de Lyon)</span> 
+                        <span class="location">Lyon, France</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-section">
+                <h3 class="project-title">Computational Modelling of Metabolism and Protein Secretion Systems in Microbes</h3>
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Colin Archaya</span> 
+                        <span class="institution">(Bhabha Atomic Research Centre (BARC))</span> 
+                        <span class="location">Mumbai, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">J. Philipp Benz</span> 
+                        <span class="institution">(Technical University of Munich)</span> 
+                        <span class="location">Germany</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Matteo Messi</span> 
+                        <span class="institution">(International Centre for Theoretical Physics)</span> 
+                        <span class="location">Trieste, Italy</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">N. Louise Glass</span> 
+                        <span class="institution">(Energy Biosciences Institute, University of California, Berkeley)</span> 
+                        <span class="location">USA</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Dilraj Kumar</span> 
+                        <span class="institution">(International Center for Genetic Engineering and Biotechnology (ICGEB))</span> 
+                        <span class="location">Delhi, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">George V. Moustakides</span> 
+                        <span class="institution">(CSSR-Centre for Cellular and Molecular Biology (CCMB))</span> 
+                        <span class="location">Hyderabad, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Nathan Price</span> 
+                        <span class="institution">(Institute for Systems Biology)</span> 
+                        <span class="location">Seattle, USA</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Anirban Sil</span> 
+                        <span class="institution">(Indian Institute of Science (IISc))</span> 
+                        <span class="location">Bangalore, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Andrew Smith</span> 
+                        <span class="institution">(Department of Evolutionary Biology and Environmental Studies, University of Zurich)</span> 
+                        <span class="location">Switzerland</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Other Collaborators -->
+        <div class="collab-section fade-in-up">
+            <div class="section-header">Other Collaborators</div>
+            
+            <div class="other-collaborators">
+                <ul class="collaborator-list">
+                    <li>
+                        <span class="collaborator-name">Himanshu Sekhar Bhwal</span><br>
+                        <span class="institution">(National Institute of Science Education and Research)</span><br>
+                        <span class="location">Bhubaneswar, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Ana Bastos</span><br>
+                        <span class="institution">(Imperial College London)</span><br>
+                        <span class="location">London, United Kingdom</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Mauro Gasca</span><br>
+                        <span class="institution">(King's College London)</span><br>
+                        <span class="location">London, United Kingdom</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">S Krishnaswamy</span><br>
+                        <span class="institution">(The Institute of Mathematical Sciences)</span><br>
+                        <span class="location">Chennai, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Somdatta Sinha</span><br>
+                        <span class="institution">(IISER Mohali)</span><br>
+                        <span class="location">Mohali, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Hildegard Meyer-Ortmanns</span><br>
+                        <span class="institution">(Jacobs University, Bremen)</span><br>
+                        <span class="location">Germany</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Adaya Srivastava</span><br>
+                        <span class="institution">(Bhabha Atomic Research Centre (BARC))</span><br>
+                        <span class="location">Mumbai, India</span>
+                    </li>
+                    <li>
+                        <span class="collaborator-name">Adhikesh Srivastava</span><br>
+                        <span class="institution">(IIT Gandhinagar)</span><br>
+                        <span class="location">Gandhinagar, India</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India</p>
+            <p>Email: areejit@imsc.res.in</p>
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASLab - Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Software Container */
+        .software-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c5364;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        /* Repository Grid */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .repo-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .repo-card:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .repo-header {
+            margin-bottom: 1rem;
+        }
+
+        .repo-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c5364;
+            margin-bottom: 0.5rem;
+        }
+
+        .repo-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .repo-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .language-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.8rem;
+            background: #f0f4ff;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .language-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .python { background: #3572A5; }
+        .jupyter { background: #DA5B0B; }
+        .cpp { background: #f34b7d; }
+        .na-lang { background: #888; }
+
+        .repo-size {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .dropdown-content a {
+                color: #222;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .repo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ASLab</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a>RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a>MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Software</h1>
+        <p>GitHub Repositories | Open Source Tools & Code</p>
+    </section>
+
+    <!-- Software Container -->
+    <div class="software-container">
+        <h2 class="section-title">GitHub Repositories</h2>
+
+        <div class="repo-grid">
+            <!-- Row 1 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">StockMarkNetIndicator</h3>
+                </div>
+                <p class="repo-description">Repository for the manuscript: "Network Geometry and Market Instability"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot cpp"></span>
+                        C++
+                    </span>
+                    <span class="meta-item">⭐ 6</span>
+                    <span class="meta-item">🔀 9</span>
+                    <span class="repo-size">Size: 410 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">IMPPAT2</h3>
+                </div>
+                <p class="repo-description">Codes for chemoinformatics analysis of the phytochemical space</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 2</span>
+                    <span class="meta-item">🔀 5</span>
+                    <span class="repo-size">Size: 1492 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">MCBF</h3>
+                </div>
+                <p class="repo-description">Repository containing codes and datasets associated with the manuscript: "Minimum complexity drives regulatory logic in Boolean models of living systems"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 3</span>
+                    <span class="meta-item">🔀 4</span>
+                    <span class="repo-size">Size: 1004 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">Poset-Hypergraph-Curvature</h3>
+                </div>
+                <p class="repo-description">This repository is associated with the paper: "A Poset-Based Approach to Curvature of Hypergraphs"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 1</span>
+                    <span class="meta-item">🔀 4</span>
+                    <span class="repo-size">Size: 2247 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">Curvature-BERC</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 2</span>
+                    <span class="repo-size">Size: 13352 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">Curvature-FCN-ASD</h3>
+                </div>
+                <p class="repo-description">This repository is associated with the manuscript: "Graph Ricci Curvatures Reveal Atypical Functional Connectivity in Autism Spectrum Disorder"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 2</span>
+                    <span class="meta-item">🔀 2</span>
+                    <span class="repo-size">Size: 304302 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">FinNetIndicators</h3>
+                </div>
+                <p class="repo-description">Repository for the manuscript: "Network-centric Indicators for Fragility in Global Financial Indices"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 1</span>
+                    <span class="meta-item">🔀 2</span>
+                    <span class="repo-size">Size: 43 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">BushySTG</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 1</span>
+                    <span class="repo-size">Size: 57669 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">LDLM</h3>
+                </div>
+                <p class="repo-description">Model selection by leveraging relative stability constraints derived from the developmental landscape of cell types</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 1</span>
+                    <span class="repo-size">Size: 17910 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">LOF</h3>
+                </div>
+                <p class="repo-description">Repository containing codes and datasets associated with the manuscript: "A preference for Link Operator Functions can drive Boolean biological networks towards critical dynamics"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 1</span>
+                    <span class="repo-size">Size: 88 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">PhDThesis-Vivek_Ananth_RP</h3>
+                </div>
+                <p class="repo-description">This repository contains the supplementary information and figures associated with PhD thesis titled "Compilation, curation and exploration of natural product spaces to enable traditional medicine drug discovery" authored by Vivek-Ananth RP</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot na-lang"></span>
+                        N/A
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 1</span>
+                    <span class="repo-size">Size: 4770 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">T9GPred</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 1</span>
+                    <span class="repo-size">Size: 3301 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">CoSt</h3>
+                </div>
+                <p class="repo-description">Repository containing codes and datasets associated with the manuscript: "Composition structures and biologically meaningful logics: plausibility and relevance in bipartite models of gene regulation"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 1</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 33566 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">Curvature-FCN-Aging</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 85036 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">CurvBased_RWNNPrune</h3>
+                </div>
+                <p class="repo-description">This repository is associated with the manuscript: "Application of discrete Ricci curvature in pruning randomly wired neural networks: A case study with chest x-ray classification of COVID-19"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 426591 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 6 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">CyclotideScreen</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot na-lang"></span>
+                        N/A
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 1034 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">EPEK</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 718 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">GenChF</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 430 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 7 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">M-by-P-ratio-Pred</h3>
+                </div>
+                <p class="repo-description">No description provided</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot python"></span>
+                        Python
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 8490 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">NodePersistence_PH_FCM</h3>
+                </div>
+                <p class="repo-description">This repository is associated with the manuscript: "Node persistence from topological data analysis reveals changes in brain functional connectivity"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 362304 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">PhDThesis-Ajaya_Kumar_Sahoo</h3>
+                </div>
+                <p class="repo-description">This repository contains the supplementary information, figures and codes associated with the PhD thesis titled "Computational data-driven investigation of chemical exposome and its links to human and ecosystem health" authored by Ajaya Kumar Sahoo</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 83801 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 8 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">PhDThesis-Janani_R</h3>
+                </div>
+                <p class="repo-description">This repository contains the supplementary information and figures associated with PhD thesis titled "Exposome and health: Characterization and network-based derivation of diverse environmental chemical spaces" authored by Janani Ravichandran</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot na-lang"></span>
+                        N/A
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 27798 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">PhDThesis-Subbaroyan_Ajay</h3>
+                </div>
+                <p class="repo-description">PhD Thesis of Subbaroyan Ajay</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot na-lang"></span>
+                        N/A
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 27753 kB</span>
+                </div>
+            </div>
+
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">TMRvsBioLogic</h3>
+                </div>
+                <p class="repo-description">This repository is associated with the manuscript: "Simple threshold-based Boolean rules fall short in capturing biological regulatory network dynamics"</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot jupyter"></span>
+                        Jupyter Notebook
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 76248 kB</span>
+                </div>
+            </div>
+
+            <!-- Row 9 -->
+            <div class="repo-card fade-in-up">
+                <div class="repo-header">
+                    <h3 class="repo-name">UVREK</h3>
+                </div>
+                <p class="repo-description">This repository hosts flat files containing data from the UVREK database. UVREK is a curated collection of differentially expressed biomolecules following UV radiation exposure. Users can explore the database at https://cb.imsc.res.in/uvrek/. For more details, refer to our manuscript at https://pubs.acs.org/doi/full/10.1021/acsomega.4c.06708.</p>
+                <div class="repo-meta">
+                    <span class="language-badge">
+                        <span class="language-dot na-lang"></span>
+                        N/A
+                    </span>
+                    <span class="meta-item">⭐ 0</span>
+                    <span class="meta-item">🔀 0</span>
+                    <span class="repo-size">Size: 146 kB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India</p>
+            <p>Email: areejit@imsc.res.in</p>
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

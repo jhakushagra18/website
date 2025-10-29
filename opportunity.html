@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASLab - Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90
+            );
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            z-index: 1001;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+            color: #333;
+        }
+
+        .dropdown-content a:hover {
+            background: #f0f0f0;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-item-dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Opportunity Sections */
+        .opportunity-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .opportunity-section:hover {
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .opportunity-section h2 {
+            color: #2c5364;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .opportunity-section h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .opportunity-section p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .opportunity-section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .opportunity-section li {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .highlight-link:hover {
+            border-bottom-color: #667eea;
+        }
+
+        .deadline-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .deadline-box strong {
+            color: #2c5364;
+        }
+
+        .requirements-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .requirements-box h4 {
+            color: #2c5364;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+                margin-top: 0;
+                padding-left: 1rem;
+            }
+
+            .dropdown-content a {
+                color: #222;
+                font-size: 0.9rem;
+            }
+
+            .nav-item-dropdown > a::after {
+                content: ' ▼';
+                font-size: 0.7rem;
+            }
+
+            .nav-item-dropdown.active > a::after {
+                content: ' ▲';
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .opportunity-section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ASLab</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#resources" onclick="toggleDropdown(event, this)">RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a onclick="toggleDropdown(event, this)">MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Opportunities</h1>
+    </section>
+
+    <!-- Content -->
+    <div class="content-container">
+        <!-- PhD Positions -->
+        <div class="opportunity-section fade-in-up">
+            <h2>🎓 PhD positions:</h2>
+            <p>If you wish to do a PhD with me, you should apply for the <a href="#" class="highlight-link">Computational Biology PhD program</a> at IMSc, Chennai. Minimum eligibility requirements for admission to the PhD program are: (a) B.Tech. or M.Sc. in Science or Engineering subjects, and (b) Qualification of a National level examination such as CSIR-UGC JRF or GATE. For additional details, see <a href="#" class="highlight-link">PhD program page</a>.</p>
+            
+            <div class="deadline-box">
+                <strong>Deadline for applying to the PhD program every year is April 30.</strong>
+            </div>
+        </div>
+
+        <!-- Postdoctoral Positions -->
+        <div class="opportunity-section fade-in-up">
+            <h2>🔬 Postdoctoral positions:</h2>
+            <p>If you wish to carry out Postdoctoral research with me, you should apply for a Postdoctoral position in the Computational Biology group in IMSc. To apply, send your application with a copy of your recent CV and Research Statement to <a href="#" class="highlight-link">Director, IMSc</a>. Please also arrange at least two letters of recommendation to be sent directly to <a href="#" class="highlight-link">Director, IMSc</a>. If you would like additional information before your application, you are welcome to <a href="#" class="highlight-link">contact</a> me.</p>
+        </div>
+
+        <!-- Project Assistant Positions -->
+        <div class="opportunity-section fade-in-up">
+            <h2>💼 Project Assistant positions:</h2>
+            <p>We are able to hire students interested in gaining research experience as Project Assistants in externally funded projects. Minimum eligibility for such positions is B.Tech. or M.Sc. or M.Tech. degree in computational biology or related disciplines. Preference will be given to candidates who can commit for at least 2 years with excellent communication skills and have qualified a National level examination such as CSIR-UGC JRF or GATE. Knowledge of computer programming in languages such as C, C++ or Python is essential. Open positions for Project Assistants are advertised in the <a href="#" class="highlight-link">IMSc Careers page</a>.</p>
+
+            <div class="requirements-box">
+                <h4>Required Skills:</h4>
+                <ul>
+                    <li>Programming in C, C++, or Python</li>
+                    <li>Excellent communication skills</li>
+                    <li>Ability to commit for at least 2 years</li>
+                    <li>CSIR-UGC JRF or GATE qualification (preferred)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Masters and Bachelors Thesis -->
+        <div class="opportunity-section fade-in-up">
+            <h2>📚 Masters and Bachelors Thesis students:</h2>
+            <p>We usually host 1-2 students for their Masters or Bachelors Thesis projects each year. In case you are interested, we encourage you to contact one of the group members at least 3 months before the start date with a copy of your CV and address of 1-2 referees. Knowledge of programming in languages such as C, C++ or Python is essential. Outstation applicants will only be considered if they can commit at least 6 months for their project work. Outstation students will also have to arrange their accommodation on their own.</p>
+
+            <div class="requirements-box">
+                <h4>Important Information:</h4>
+                <ul>
+                    <li>Contact us at least 3 months before start date</li>
+                    <li>Minimum commitment: 6 months for outstation students</li>
+                    <li>Accommodation must be arranged by students</li>
+                    <li>Programming knowledge is essential</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Summer Internships -->
+        <div class="opportunity-section fade-in-up">
+            <h2>☀️ Summer Internships:</h2>
+            <p>IMSc has a <a href="#" class="highlight-link">summer program</a> in computational biology. To apply for the summer internship, please apply online <a href="#" class="highlight-link">here</a>.</p>
+            
+            <div class="deadline-box">
+                <strong>Deadline is usually last week of February every year.</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India</p>
+            <p>Email: areejit@imsc.res.in</p>
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        function toggleDropdown(event, element) {
+            if (window.innerWidth <= 900) {
+                event.preventDefault();
+                const parent = element.parentElement;
+                
+                document.querySelectorAll('.nav-item-dropdown').forEach(item => {
+                    if (item !== parent) {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                parent.classList.toggle('active');
+            }
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.nav-item-dropdown') && window.innerWidth <= 900) {
+                document.querySelectorAll('.nav-item-dropdown').forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

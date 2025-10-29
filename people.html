@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASLab - People</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            z-index: 1001;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section */
+        .people-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .subsection-header {
+            color: #2c5364;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 2rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* Person Card */
+        .person-card {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .person-card:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .person-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            background: #f0f0f0;
+        }
+
+        .person-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .person-info h3 {
+            color: #2c5364;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .person-info p {
+            color: #555;
+            margin-bottom: 0.5rem;
+            line-height: 1.7;
+        }
+
+        .person-info .degree {
+            color: #666;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .person-info .email {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .person-info .email:hover {
+            text-decoration: underline;
+        }
+
+        .person-info .publications-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .person-info .publications-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Past Members List */
+        .past-members-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .past-members-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .past-members-list li {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .past-members-list li:hover {
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .member-name {
+            font-weight: 600;
+            color: #2c5364;
+            margin-bottom: 0.3rem;
+        }
+
+        .member-details {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .thesis-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .thesis-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .nav-links li a {
+                color: #222;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .dropdown-content a {
+                color: #222;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .person-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .person-image {
+                margin: 0 auto;
+            }
+
+            .past-members-list ul {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ASLab</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a>RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a>MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>People</h1>
+        <p>Meet our research team at ASLab</p>
+    </section>
+
+    <!-- Content -->
+    <div class="content-container">
+        <!-- Principal Investigator -->
+        <div class="people-section fade-in-up">
+            <div class="section-header">Principal Investigator</div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/sirphoto2.png" alt="Prof. Areejit Samal">
+                </div>
+                <div class="person-info">
+                    <h3>Areejit Samal</h3>
+                    <p class="degree">Ph. D. Physics, University of Delhi (2009)</p>
+                    <p><a href="mailto:areejit@imsc.res.in" class="email">areejit@imsc.res.in</a></p>
+                    <a href="index.html" class="publications-link">Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PhD Students -->
+        <div class="people-section fade-in-up">
+            <div class="section-header">PhD Students</div>
+
+            <div class="subsection-header">Present</div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/nikhilphoto.png" alt="Nikhil Chivukula">
+                </div>
+                <div class="person-info">
+                    <h3>Nikhil Chivukula</h3>
+                    <p class="degree">BS-MS Dual Degree, Indian Institute of Science Education and Research, Mohali
+                        (2021)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2021)</p>
+                    <p><a href="mailto:nikhilc@imsc.res.in" class="email">nikhilc@imsc.res.in</a></p>
+                    <a href="https://scholar.google.com/citations?user=aPjvFbwAAAAJ&hl=en" target="_blank"
+                        class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/priyotoshphoto.png" alt="Priyotosh Sil">
+                </div>
+                <div class="person-info">
+                    <h3>Priyotosh Sil</h3>
+                    <p class="degree">M. Sc. Mathematics, Visva-Bharati, Santiniketan (2021)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2021)</p>
+                    <p><a href="mailto:priyotosh@imsc.res.in" class="email">priyotosh@imsc.res.in</a></p>
+                    <a href="https://scholar.google.com/citations?hl=en&user=fXIVsHUAAAAJ" target="_blank"
+                        class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/priyabphoto.png" alt="Shanmuga Priya B">
+                </div>
+                <div class="person-info">
+                    <h3>Shanmuga Priya B</h3>
+                    <p class="degree">M. Tech. Computational Biology, Anna University, Chennai (2021)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2021)</p>
+                    <p><a href="mailto:shanmugapriya@imsc.res.in" class="email">shanmugapriya@imsc.res.in</a></p>
+                    <a href="https://scholar.google.com/citations?hl=en&user=fO1gL00AAAAJ" target="_blank"
+                        class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/mondalphoto.png" alt="Madhumita Mondal">
+                </div>
+                <div class="person-info">
+                    <h3>Madhumita Mondal</h3>
+                    <p class="degree">M. Sc. Mathematics, Visva-Bharati, Santiniketan (2022)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2022)</p>
+                    <p><a href="mailto:madhumitam@imsc.res.in" class="email">madhumitam@imsc.res.in</a></p>
+                    <a href="https://scholar.google.com/citations?hl=en&user=g2PWK9gAAAAJ" target="_blank"
+                        class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/shreyes.png" alt="Shreyes Rajan Madgaonkar">
+                </div>
+                <div class="person-info">
+                    <h3>Shreyes Rajan Madgaonkar</h3>
+                    <p class="degree">M. Sc. Physics, Savitribai Phule Pune University, Pune (2021)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2022)</p>
+                    <p><a href="mailto:shreyesrm@imsc.res.in" class="email">shreyesrm@imsc.res.in</a></p>
+                    <a href=" https://scholar.google.com/citations?hl=en&user=BZ6ujzsAAAAJ"
+                        class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/rahulphoto.png" alt="Rahul Tiwari">
+                </div>
+                <div class="person-info">
+                    <h3>Rahul Tiwari</h3>
+                    <p class="degree">B.Tech. Biotechnology, Dr APJ Abdul Kalam Technical University, Lucknow (2024)</p>
+                    <p class="degree">IMSc Computational Biology PhD Program (2024)</p>
+                    <p><a href="mailto:rtiwari@imsc.res.in" class="email">rtiwari@imsc.res.in</a></p>
+                </div>
+            </div>
+
+            <div class="subsection-header">Past</div>
+
+            <div class="past-members-list">
+                <ul>
+                    <li>
+                        <div class="member-name">1. Janani R</div>
+                        <div class="member-details">
+                            IMSc Computational Biology PhD Program (2016 - 2023), PhD awarded in June 2022<br>
+                            Awarded HBNI Outstanding Doctoral Students Award 2023 in Life Sciences<br>
+                            Next Position: Research Data Scientist, Novo Nordisk<br>
+                            <a href="#" class="thesis-link">Link to PhD Thesis</a> | <a
+                                href="https://scholar.google.com/citations?hl=en&user=XIbp40AAAAAJ"
+                                class="thesis-link">Publications</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="member-name">2. RP Vivek Ananth</div>
+                        <div class="member-details">
+                            IMSc Computational Biology PhD Program (2016 - 2022), PhD awarded in November 2022<br>
+                            Next Position: Postdoctoral Fellow with Prof. Nathan Price, Thorne Research, USA<br>
+                            <a href="#" class="thesis-link">Link to PhD Thesis</a> | <a
+                                href="https://scholar.google.com/citations?hl=en&user=nZTrRqUAAAAJ"
+                                class="thesis-link">Publications</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="member-name">3. Subbaroyan Ajay</div>
+                        <div class="member-details">
+                            IMSc Computational Biology PhD Program (2016 - 2024), PhD awarded in July 2024<br>
+                            Next Position: Postdoctoral Fellow, Technion - Israel Institute of Technology<br>
+                            <a href="#" class="thesis-link">Link to PhD Thesis</a> | <a
+                                href="https://scholar.google.com/citations?hl=en&user=pNH2t78AAAAJ"
+                                class="thesis-link">Publications</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="member-name">4. Arjya Kumar Sahoo</div>
+                        <div class="member-details">
+                            IMSc Computational Biology PhD Program (2016 - 2024), PhD awarded in December 2024<br>
+                            Awarded HBNI Outstanding Doctoral Students Award 2025 in Life Sciences<br>
+                            Next Position: Postdoctoral Fellow, University of Seoul, South Korea<br>
+                            <a href="#" class="thesis-link">Link to PhD Thesis</a> | <a
+                                href="https://scholar.google.com/citations?hl=en&user=9mf3CLwAAAAJ"
+                                class="thesis-link">Publications</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Postdoctoral Fellows -->
+        <div class="people-section fade-in-up">
+            <div class="section-header">Postdoctoral Fellows</div>
+
+            <div class="subsection-header">Present</div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/pritamphoto.png" alt="Pritam Kundu">
+                </div>
+                <div class="person-info">
+                    <h3>Pritam Kundu</h3>
+                    <p class="degree">PhD, Indian Institute of Technology, Kharagpur (2024)</p>
+                    <p>June 2024 - Present</p>
+                    <a href="publications.html" class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="subsection-header">Past</div>
+
+            <div class="past-members-list">
+                <ul>
+                    <li>
+                        <div class="member-name">Sangeeta Sankar (PhD, University of Madras, Chennai)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">BS Karthikeyan (PhD, Bharathidasan University, Trichy)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">G A Rajeev (PhD, Indian Institute of Science Education and Research,
+                            Kolkata)</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Project Staff -->
+        <div class="people-section fade-in-up">
+            <div class="section-header">Project Staff</div>
+
+            <div class="subsection-header">Present</div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/vasaviphoto.png" alt="Vasavi Garisetti">
+                </div>
+                <div class="person-info">
+                    <h3>Vasavi Garisetti</h3>
+                    <p class="degree">PhD thesis submitted, University of Madras, Chennai (2024)</p>
+                    <p>October 2024 - Present</p>
+                    <a href="publications.html" class="publications-link">Publications</a>
+                </div>
+            </div>
+
+            <div class="person-card">
+                <div class="person-image">
+                    <img src="peoplephoto/shrishphoto.png" alt="Shrish Vashishth">
+                </div>
+                <div class="person-info">
+                    <h3>Shrish Vashishth</h3>
+                    <p class="degree">M. Sc., Environmental Sciences, Amity University, Delhi (2020)</p>
+                    <p>January 2025 - Present</p>
+                </div>
+            </div>
+
+            <div class="subsection-header">Past</div>
+
+            <div class="past-members-list">
+                <ul>
+                    <li>Kaushal Das</li>
+                    <li>Pavithra E</li>
+                    <li>Sabrina Eliza Easem</li>
+                    <li>Shashank Shria</li>
+                    <li>Preeti Samusl</li>
+                    <li>Geetha R</li>
+                    <li>K Mohanarj</li>
+                    <li>Kuriakanthara R</li>
+                    <li>Nalan Kumar</li>
+                    <li>Priya Shree</li>
+                    <li>Ishwarya M</li>
+                    <li>Gokul Babu D</li>
+                    <li>Savmtha Kulkarni</li>
+                    <li>Vinayak T</li>
+                    <li>Priya Darshin A</li>
+                    <li>Yogesh Yadav</li>
+                    <li>Madhumita Mondal</li>
+                    <li>Pavithra E</li>
+                    <li>K Kavya</li>
+                    <li>M Karthikeyan</li>
+                    <li>A Sudharan</li>
+                    <li>K Harish</li>
+                    <li>Mohit Chalasani</li>
+                    <li>B Gayathri</li>
+                    <li>RP Sreejith</li>
+                    <li>RP Bharath Chand</li>
+                    <li>M Vandrashree</li>
+                    <li>RP Vivek Ananth</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Previous Students -->
+        <div class="people-section fade-in-up">
+            <div class="section-header">Previous Masters or Bachelors Thesis Students</div>
+
+            <div class="past-members-list">
+                <ul>
+                    <li>
+                        <div class="member-name">Shashidaran R (BS-MS Dual Degree, IISER Tirupati)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Suchetana Vrisu (BS-MS Dual Degree, IISER Kolkata)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Yallairth Yadav (BS-MS Dual Degree, IISER Pune)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">S Vrindhan Rajaram (M.Tech, Anna University, Chennai)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Eumoludin A (M.Tech, Anna University, Chennai)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Sudhasan V (PSG College of Technology, Coimbatore)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Krithika G (B. Tech. Biotechnology, Sree Sastha Institute, Chennai)
+                        </div>
+                    </li>
+                    <li>
+                        <div class="member-name">Nithin R (B. Tech. Biotechnology, Sree Sastha Institute, Chennai)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Rakshaa S (B.E. Biological Science, BITS Pilani, Hyderabad)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Siddharth Vijayashanker (B. Tech. Bioinformatics, SASTRA)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Nalessa Maamahani (B.Tech. IT, Gandhinagar)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Lalitha S (B.Sc. Life Science, Anna University, Chennai)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">RP Bharath Chand (M.Sc Computational Biology, University of Kerala)
+                        </div>
+                    </li>
+                    <li>
+                        <div class="member-name">G Bharath (M.Tech, Bharathidasan University)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">P Snehalatha (B.Tech, SASTRA)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Ahamamed Abu-Halifa (M.Tech, Bharathidasan University)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">P Singh Kumari (B.Tech, Bharathidasan University)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">M Karthikeyan (B.Tech, Bharathidasan University)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">Pavithra E (PSG College of Technology, Coimbatore)</div>
+                    </li>
+                    <li>
+                        <div class="member-name">SM Punarnavi (Anna University, Chennai)</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    
+
+    <!-- Previous Interns -->
+    <div class="people-section fade-in-up">
+        <div class="section-header">Previous Interns</div>
+
+        <div class="past-members-list">
+            <ul>
+                <li>
+                    <div class="member-name">Swetha Mangot (NISER Bhubaneswar)</div>
+                </li>
+                <li>
+                    <div class="member-name">Rachita K. Kumar (SASTRA)</div>
+                </li>
+                <li>
+                    <div class="member-name">Anushree Dhar (Calcutta School of Tropical Medicine)</div>
+                </li>
+                <li>
+                    <div class="member-name">Richa Mishra (BITS Pilani)</div>
+                </li>
+                <li>
+                    <div class="member-name">S.R. Aparna (Stella Maris College)</div>
+                </li>
+                <li>
+                    <div class="member-name">Karunya Shinger (Stella Maris College)</div>
+                </li>
+                <li>
+                    <div class="member-name">Pappa Alpho Judy (Stella Maris College)</div>
+                </li>
+                <li>
+                    <div class="member-name">J Ashreya (Stella Maris College)</div>
+                </li>
+                <li>
+                    <div class="member-name">Lakshmi K (Anna University)</div>
+                </li>
+                <li>
+                    <div class="member-name">S Bharath (IIT Madras)</div>
+                </li>
+                <li>
+                    <div class="member-name">B Arul Praveen (IIT Madras)</div>
+                </li>
+                <li>
+                    <div class="member-name">Ravi Kumar Allaparthi (IIT Madras)</div>
+                </li>
+                <li>
+                    <div class="member-name">Harish K (NIT Trichy)</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Student Awards and Honors -->
+    <div class="people-section fade-in-up">
+        <div class="section-header">Student Awards and Honors</div>
+
+        <div class="past-members-list">
+            <ul>
+                <li>
+                    <div class="member-name">Arjya Kumar Sahoo was awarded the HBNI Outstanding Doctoral Student Award
+                        2025 in Life Sciences for his PhD research.</div>
+                </li>
+                <li>
+                    <div class="member-name">Priyotosh Sil received a Flash talk award of Rs. 5000 at the 47th Indian
+                        Biophysical Society Meeting (IBS 2025), March 6-9, 2025, IIT Madras, Chennai, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">Shreyes Rajan Madgaonkar was awarded Best Poster Award at the International
+                        Conference on Microplastic Research Innovation & Sustainable Management, February 15-16, 2025,
+                        IISER Kolkata, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">Priyotosh Sil received a travel award of 350 € to attend European
+                        Conference on Mathematical and Theoretical Biology (ECMTB), July 22-26, 2024, Toledo, Spain.
+                    </div>
+                </li>
+                <li>
+                    <div class="member-name">Priyotosh Sil was awarded Raman-Charpak Fellowship by Indo-French Centre
+                        for the Promotion of Advanced Research (IFCPAR/CEFIPRA) to visit Univ Paris-Saclay, France for 3
+                        months.</div>
+                </li>
+                <li>
+                    <div class="member-name">Shanmuga Priya B was awarded Best Poster Award at the International
+                        Conference on Bioinformatics in Health and Food Security, February 14-16, 2024, Pondicherry
+                        University, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">Nikhil Chivukula was awarded Best Poster Award at the 17th Annual
+                        International Biocuration Conference 2024, March 5-8, 2024, Regional Centre for Biotechnology,
+                        Faridabad, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">Janani R was awarded the HBNI Outstanding Doctoral Student Award 2023 in
+                        Life Sciences for her PhD research.</div>
+                </li>
+                <li>
+                    <div class="member-name">Vivek Ananth RP was granted Individuals with Extraordinary Ability in
+                        Sciences (O-1A) visa by the United States of America to conduct Postdoctoral research at Thorne
+                        Research in New York.</div>
+                </li>
+                <li>
+                    <div class="member-name">Yasharth Yadav was awarded Best Poster Award at the Conference on Nonlinear
+                        Systems and Dynamics (CNSD 2022), December 15-18, 2022 held at IISER Pune, India. This award of
+                        200 € cash prize and an invitation to publish an open access article free of charge was
+                        sponsored by the prestigious journal Europhysics Letters.</div>
+                </li>
+                <li>
+                    <div class="member-name">Arjya Kumar Sahoo was awarded Best Poster Award at the HBNI Theme Meeting
+                        on Life Sciences, September 7-10, 2022 held at RRCAT, Indore, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">B.S. Karthikeyan was awarded Best Poster Award at the Society of Biological
+                        Chemists (India) conference (SBCI-2019), October 31 to November 3, 2019 held at BARC, Mumbai,
+                        India.</div>
+                </li>
+                <li>
+                    <div class="member-name">B.S. Karthikeyan was awarded Second Prize in the theme Swasth Bharat at the
+                        Young Scientists Conference, India International Science Festival (IISF-2019), November 5-8,
+                        2019 held at Kolkata, India.</div>
+                </li>
+                <li>
+                    <div class="member-name">M. Karthikeyan was accepted in the Dresden International Graduate School
+                        for Biomedicine and Bioengineering (DIGS-BB), Germany.</div>
+                </li>
+                <li>
+                    <div class="member-name">K. Harish was accepted in the PhD program in Mathematics at the University
+                        of California San Diego (UCSD), USA.</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India</p>
+            <p>Email: areejit@imsc.res.in</p>
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>

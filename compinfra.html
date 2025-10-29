@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computational Infrastructure - ASLab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.0rem;
+            color: #2c5364;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .infrastructure-section {
+            margin-bottom: 5rem;
+        }
+
+        .infrastructure-section h2 {
+            font-size: 1.8rem;
+            color: #2c5364;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+        }
+
+        .infra-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .infra-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 5px solid #667eea;
+            overflow: hidden;
+        }
+
+        .infra-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .infra-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .infra-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .infra-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .infra-details {
+            padding: 2rem 2rem 2rem 0;
+        }
+
+        .infra-details h3 {
+            color: #2c5364;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .infra-specs {
+            list-style: none;
+            padding: 0;
+        }
+
+        .infra-specs li {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .infra-specs li::before {
+            content: '•';
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .hpc-section {
+            margin-top: 4rem;
+        }
+
+        .hpc-name {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        footer h4 {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .infra-content {
+                grid-template-columns: 1fr;
+            }
+
+            .infra-details {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .nav-links li a {
+                color: #222;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .dropdown-content a {
+                color: #222;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ASLab</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#resources">RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="infrastructure.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#more">MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Computational Infrastructure</h1>
+        <p>High-performance computing resources powering our computational biology research</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Lab Infrastructure -->
+        <div class="infrastructure-section fade-in-up">
+            <h2>Lab Infrastructure</h2>
+            <div class="infra-grid">
+                <!-- System 1 -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra1.png" alt="Lab Infrastructure 1">
+                        </div>
+                        <div class="infra-details">
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 2 x Intel® Xeon® Silver 4314 CPUs (16 cores, 32 threads each) Total: 32 cores / 64 threads, base 2.4 GHz (turbo up to 3.4 GHz)</li>
+                                <li><strong>Memory:</strong> 62 GB DDR4</li>
+                                <li><strong>Storage:</strong> ~37 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System 2 -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra2.png" alt="Lab Infrastructure 2">
+                        </div>
+                        <div class="infra-details">
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 2 x Intel® Xeon® E5-2630 v3 CPUs (8 cores, 16 threads each) Total: 16 cores / 32 threads, base 2.4 GHz (turbo up to 3.2 GHz)</li>
+                                <li><strong>Memory:</strong> 125 GB DDR4</li>
+                                <li><strong>Storage:</strong> ~10.8 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System 3 -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra3.png" alt="Lab Infrastructure 3">
+                        </div>
+                        <div class="infra-details">
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 1 x Intel® Xeon® W-2245 CPU (8 cores, 16 threads) Total: 8 cores / 16 threads, base 3.9 GHz (turbo: 4.7 GHz)</li>
+                                <li><strong>Memory:</strong> 125 GB DDR4</li>
+                                <li><strong>Storage:</strong> ~10.8 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System 4 -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra4.png" alt="Lab Infrastructure 4">
+                        </div>
+                        <div class="infra-details">
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 1 x Intel® Core™ i7-8700K CPU (6 cores, 12 threads) Total: 6 cores / 12 threads, base 3.7 GHz (turbo up to 4.7 GHz)</li>
+                                <li><strong>Memory:</strong> 23 GB DDR4</li>
+                                <li><strong>Storage:</strong> ~1.8 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HPC Infrastructure -->
+        <div class="infrastructure-section fade-in-up hpc-section">
+            <h2>Institute High Performance Computing (HPC) Infrastructure</h2>
+            <div class="infra-grid">
+                <!-- Karnet -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra5.png" alt="Karnet HPC">
+                        </div>
+                        <div class="infra-details">
+                            <p class="hpc-name">Karnet</p>
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 58 x 2 x Intel® Xeon® Gold 5317 CPU (12 cores, 64 threads) Total: 3712 cores / 7424 threads, base 3.0GHz (turbo up to 3.6 GHz)</li>
+                                <li><strong>Memory:</strong> 16 x 16 GB DDR4</li>
+                                <li><strong>Storage:</strong> 150 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nandadevi -->
+                <div class="infra-card">
+                    <div class="infra-content">
+                        <div class="infra-image">
+                            <img src="infralogo/infra6.png" alt="Nandadevi HPC">
+                        </div>
+                        <div class="infra-details">
+                            <p class="hpc-name">Nandadevi</p>
+                            <ul class="infra-specs">
+                                <li><strong>Processors:</strong> 49 x 2 x Intel® Xeon® CPU E5-2667 v2 (8 cores, 16 threads) Total: 784 cores / 1568 threads, base 3.30GHz (turbo up to 4GHz)</li>
+                                <li><strong>Memory:</strong> 39 x 64 GB DDR3, 10 x 128 GB DDR3</li>
+                                <li><strong>Storage:</strong> 25 TB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>The Institute of Mathematical Sciences Chennai 600113, India <br> </p>
+            Email: areejit@imsc.res.in
+            <h4>Copyright ©2025 ASLab - All rights reserved</h4>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

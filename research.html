@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - ASLab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+         /* Navigation */
+        nav {
+            background: rgba(251, 251, 251, 0.90);
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f0f0f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c5364;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c5364;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            min-width: 200px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            text-transform: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .intro-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 3rem;
+            font-style: italic;
+            text-align: justify;
+        }
+
+        /* Research Grid */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .research-item {
+            cursor: pointer;
+        }
+
+        .research-item.centered {
+            grid-column: 1 / -1;
+            max-width: calc(50% - 1rem);
+            margin: 0 auto;
+        }
+
+        .research-preview-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .research-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .preview-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .research-preview-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .research-preview-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .preview-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Expanded Section */
+        .expanded-section {
+            display: none;
+            margin: 3rem 0;
+            padding: 0;
+        }
+
+        .expanded-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .section-header-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .section-header-bar:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .section-header-bar::after {
+            content: '▼';
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .section-content {
+            background: white;
+            padding: 0;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .section-text {
+            padding: 2rem 3rem;
+        }
+
+        .section-text p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .section-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.2rem 0;
+        }
+
+        .section-text li {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+            padding-left: 1.8rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .section-text li::before {
+            content: '•';
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3rem;
+            position: absolute;
+            left: 0;
+        }
+
+        .section-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .section-text a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .detail-image {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            margin: -1rem 0 1.2rem 0;
+            font-style: italic;
+            padding: 0 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5364;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                border-top: 1px solid #eee;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ASLab</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="research.html">RESEARCH</a></li>
+                <li><a href="publications.html">PUBLICATIONS</a></li>
+                <li><a href="people.html">PEOPLE</a></li>
+                <li class="nav-item-dropdown">
+                    <a>RESOURCES ▾</a>
+                    <div class="dropdown-content">
+                        <a href="software.html">Software</a>
+                        <a href="database.html">Database and Webservice</a>
+                        <a href="compinfra.html">Computational Infrastructure</a>
+                    </div>
+                </li>
+                <li><a href="collaborators.html">COLLABORATORS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li class="nav-item-dropdown">
+                    <a>MORE ▾</a>
+                    <div class="dropdown-content">
+                        <a href="organization.html">Organization</a>
+                        <a href="funding.html">Funding</a>
+                        <a href="opportunity.html">Opportunity</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Research</h1>
+    </section>
+
+    <!-- Content -->
+    <div class="content-container">
+        <div class="intro-text fade-in-up">
+            Our research group conducts inter- and multi-disciplinary research in broad areas of computational, systems, network, and mathematical biology. In particular, our research is characterized by large-scale biological data curation and analysis, methodological advancements, and applications with societal relevance. This page provides an overview of the research conducted by the group at IMSc over the last decade. Click on the section headers to read more.
+        </div>
+
+        <!-- Research Preview Grid -->
+        <div class="research-grid fade-in-up">
+            <div class="research-item" onclick="toggleSection('section1')">
+                <div class="research-preview-card">
+                    <div class="preview-image-container">
+                        <img src="researchphoto/resi1.png" alt="Linking Exposome and One Health">
+                    </div>
+                    <div class="preview-title">Linking Exposome and One Health by Leveraging Computational Data Science</div>
+                </div>
+            </div>
+
+            <div class="research-item" onclick="toggleSection('section2')">
+                <div class="research-preview-card">
+                    <div class="preview-image-container">
+                        <img src="researchphoto/resi3.png" alt="Natural Product Spaces">
+                    </div>
+                    <div class="preview-title">Compilation, Curation, and Exploration of Natural Product Spaces</div>
+                </div>
+            </div>
+
+            <div class="research-item" onclick="toggleSection('section3')">
+                <div class="research-preview-card">
+                    <div class="preview-image-container">
+                        <img src="researchphoto/resi3.jpg" alt="Geometry & Topology Methods">
+                    </div>
+                    <div class="preview-title">Geometry- & Topology-based Methods for Network & Data Science</div>
+                </div>
+            </div>
+
+            <div class="research-item" onclick="toggleSection('section4')">
+                <div class="research-preview-card">
+                    <div class="preview-image-container">
+                        <img src="researchphoto/resi4.png" alt="Boolean Models">
+                    </div>
+                    <div class="preview-title">Boolean Models in Gene Regulatory Networks</div>
+                </div>
+            </div>
+
+            <div class="research-item centered" onclick="toggleSection('section5')">
+                <div class="research-preview-card">
+                    <div class="preview-image-container">
+                        <img src="researchphoto/resi5.png" alt="Metabolism & Protein Secretion">
+                    </div>
+                    <div class="preview-title">Metabolism & Protein Secretion Systems in Microbes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expanded Sections -->
+        <!-- Section 1 -->
+        <div id="section1" class="expanded-section">
+            <div class="section-header-bar" onclick="toggleSection('section1')">
+                Linking Exposome and One Health by Leveraging Computational Data Science
+            </div>
+            <div class="section-content">
+                <div class="section-text">
+                    <img src="researchphoto/resi1.png" alt="Exposome Research" class="detail-image">
+                    <p class="image-caption">Schematic diagram on our work on construction of exposome-relevant knowledgebases</p>
+                    
+                    <p>A major focus of our research has centered on the intersection of environmental chemicals and human health since 2017, particularly within the framework of the exposome, which encompasses all environmental exposures experienced by individuals over their lifetime and its impact on health. The characterization of the human exposome has gained significant attention following the completion of the human genome project.</p>
+
+                    <p>This extensive research has led to the development of several manually curated knowledgebases:</p>
+
+                    <ul>
+                        <li><a href="https://cb.imsc.res.in/deduct/" target="_blank">Database of Endocrine Disrupting Chemicals and their Toxicity profiles (DEDuCT)</a></li>
+                        <li><a href="https://cb.imsc.res.in/vicekb/" target="_blank">Vitiligo-linked Chemical Exposome Knowledgebase (ViCEKb)</a></li>
+                        <li><a href="https://cb.imsc.res.in/neurotoxkb/" target="_blank">Neurotoxicants Knowledgebase (NeurotoxKB)</a></li>
+                        <li><a href="https://cb.imsc.res.in/exhuid/" target="_blank">Exposome of Human Milk across India (ExHuMId)</a></li>
+                        <li><a href="https://cb.imsc.res.in/fccp/" target="_blank">Fragrance Chemicals in Children's Products (FCCP)</a></li>
+                        <li><a href="https://cb.imsc.res.in/texas/" target="_blank">Tissue-specific Chemical Exposome Atlas (TExAs)</a></li>
+                        <li><a href="https://cb.imsc.res.in/tictok/" target="_blank">Tattoo Ink Chemicals and associated Toxicities Knowledgebase (TICToK)</a></li>
+                    </ul>
+
+                    <img src="researchphoto/resi2.png" alt="Network Analysis" class="detail-image">
+                    <p class="image-caption">Schematic summarizing our research on environmental contaminants through network-based data integrative approaches</p>
+
+                    <p>These resources consolidate extensive data on environmental chemicals and their effects, enabling regulatory authorities to make informed decisions. They enhance chemical risk assessment by providing comprehensive data on environmental chemicals commonly encountered in daily life.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div id="section2" class="expanded-section">
+            <div class="section-header-bar" onclick="toggleSection('section2')">
+                Compilation, Curation, and Exploration of Natural Product Spaces
+            </div>
+            <div class="section-content">
+                <div class="section-text">
+                    <img src="researchphoto/resi2.png" alt="Natural Product Detail" class="detail-image">
+                    <p class="image-caption">Schematic diagram summarizing our research on the construction and analysis of natural product databases</p>
+
+                    <p>India is home to a vast diversity of medicinal plants that have been integral to traditional Indian medicine and local health practices for centuries. To facilitate drug discovery rooted in traditional Indian knowledge, our group has spearheaded an initiative to compile, curate, and characterize phytochemical data.</p>
+
+                    <p>This monumental effort has resulted in the creation of the <strong>IMPPAT (Indian Medicinal Plants, Phytochemistry And Therapeutics)</strong> database, freely accessible at <a href="https://cb.imsc.res.in/imppat/" target="_blank">https://cb.imsc.res.in/imppat/</a>.</p>
+
+                    <p>We have also developed the <strong>MeFSAT</strong> database for medicinal fungi at <a href="https://cb.imsc.res.in/mefsat/" target="_blank">https://cb.imsc.res.in/mefsat/</a>, and compiled a <strong>Database of Essential Oil Chemical profiles (sCentInDB)</strong> at <a href="https://cb.imsc.res.in/scentindb/" target="_blank">https://cb.imsc.res.in/scentindb/</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div id="section3" class="expanded-section">
+            <div class="section-header-bar" onclick="toggleSection('section3')">
+                Geometry- & Topology-based Methods for Network & Data Science
+            </div>
+            <div class="section-content">
+                <div class="section-text">
+                    <img src="researchphoto/resi3.png" alt="Geometry Detail" class="detail-image">
+                    <p class="image-caption">Schematic summarizing our research on development of TDA based measures</p>
+
+                    <p>Another major focus of our research has been the development of geometry-inspired measures, particularly discrete Ricci curvatures, for edge-based characterization, alongside topology-inspired methods such as persistent homology, to understand complex networks.</p>
+
+                    <p>In 2016, along with our collaborators, we were the first to introduce a discretization of the classical Ricci curvature proposed by Robin Forman to the domain of real-world complex networks. This advancement paved the way for a calculus on networks, which proved to be a valuable tool in network analysis.</p>
+
+                    <ul>
+                        <li>Edge-Specific Analysis: Unlike traditional graph-theoretic measures such as degree and clustering coefficient, Forman-Ricci curvature provides an edge-specific approach.</li>
+                        <li>Applicability to Weighted Networks: Extension to weighted networks was an important step in broadening its scope.</li>
+                        <li>Extension to Directed Graphs: The definition has been successfully extended to directed graphs.</li>
+                        <li>Higher-Order Insights: Assessment of limits and benefits over other well-known discretizations.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div id="section4" class="expanded-section">
+            <div class="section-header-bar" onclick="toggleSection('section4')">
+                Boolean Models in Gene Regulatory Networks
+            </div>
+            <div class="section-content">
+                <div class="section-text">
+                    <img src="researchphoto/resi4.png" alt="Boolean Detail" class="detail-image">
+                    <p class="image-caption">Schematic summarizing our research on Boolean modeling of gene regulatory networks</p>
+
+                    <p>Boolean networks (BNs) serve as a framework for modeling gene regulatory networks (GRNs) through nodes, directed edges, and Boolean functions. Conceived by Stuart Kauffman in 1969, this approach allows BNs to simulate the various attractors of developmental trajectories.</p>
+
+                    <p>Our group has conducted an assessment of all possible Boolean network models, particularly focusing on read noise functions (RNFs) and nested canalyzing functions (NCFs), which were found to be especially common. In summary, our group has clarified the design principles underlying regulatory logic in GRNs and applied these principles to developing methods for realistic reconstruction of Boolean models in biological systems.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div id="section5" class="expanded-section">
+            <div class="section-header-bar" onclick="toggleSection('section5')">
+                Metabolism & Protein Secretion Systems in Microbes
+            </div>
+            <div class="section-content">
+                <div class="section-text">
+                    <img src="researchphoto/resi5.png" alt="Metabolism Detail" class="detail-image">
+                    <p class="image-caption">Schematic diagram of the T9GPred Workflow</p>
+
+                    <p>Our group has also made significant contributions to the computational modelling of protein secretion systems in microbes, focusing particularly on fungi and bacteria. We have developed multiple genome-scale metabolic models (GEMs) to predict detailed cell morphology phenotypes and understand their physiological consequences.</p>
+
+                    <p>Our group has created <strong>T9GPred</strong>, a computational tool aimed at predicting the Type 9 secretion system (T9SS) in bacteria, especially within the Bacteroidetes phylum. The T9SS is essential for bacterial survival and for the secretion of virulence factors.</p>
+
+                    <p>By identifying novel protein targets and elucidating their roles in disease mechanisms, this research paves the way for future therapeutic developments aimed at combating microbial infections.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>The Institute of Mathematical Sciences</p>
+        <p>CIT Campus, Taramani, Chennai 600113, India</p>
+        <p>Email: areejit@imsc.res.in</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">Copyright ©2025 ASLab - All rights reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        function toggleSection(sectionId) {
+            const targetSection = document.getElementById(sectionId);
+            const header = targetSection.querySelector('.section-header-bar');
+            
+            // Toggle the section
+            if (targetSection.classList.contains('active')) {
+                // Close the section
+                targetSection.classList.remove('active');
+            } else {
+                // Close all other sections
+                const sections = document.querySelectorAll('.expanded-section');
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Open the selected section
+                targetSection.classList.add('active');
+
+                // Scroll to the section smoothly
+                setTimeout(() => {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
